@@ -392,4 +392,67 @@ input[type=range]{accent-color:var(--cyan);padding:0;border:0;height:28px;backgr
   .proof{flex-direction:column;gap:8px}
 }
 .h1Trzy{font-size:clamp(28px,4.2vw,58px);font-stretch:108%}
-.h1Trzy span{display:block}
+.h1Trzy>span{display:block;width:fit-content;position:relative}
+
+/* Animowane napisy: każdy nagłówek ma własne wejście (data-fx), uruchamiane po wejściu w widok */
+.fxIn{display:inline}
+.fx .w{display:inline-block;white-space:nowrap}
+.fx .z{display:inline-block;white-space:pre}
+.fx:not(.gra) .z,.fx:not(.gra).fxCaly{opacity:0}
+.gra .z{animation-fill-mode:both;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+/* opad: litery spadają z rozmycia */
+.fx-opad.gra .z{animation-name:opad;animation-duration:.7s;animation-delay:calc(var(--i) * 40ms)}
+@keyframes opad{from{opacity:0;transform:translateY(-.7em);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+/* szyfr: znaki odszyfrowują się (skrypt), w trakcie turkusowe */
+.fx-szyfr.gra .z{opacity:1}
+.fx-szyfr .z.x{color:var(--cyan);text-shadow:0 0 12px rgba(44,211,234,.7)}
+/* skan: odsłanianie świetlnym skanerem */
+.fx-skan.gra{opacity:1;animation:skan 1.2s cubic-bezier(.6,0,.3,1) both}
+.fx-skan.gra::after{content:"";position:absolute;top:-6%;bottom:-6%;width:3px;background:#E9FBFF;box-shadow:0 0 12px 3px var(--cyan),0 0 34px 8px rgba(44,211,234,.55);animation:skanBar 1.2s cubic-bezier(.6,0,.3,1) both;pointer-events:none}
+@keyframes skan{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 -2% 0 0)}}
+@keyframes skanBar{0%{left:0;opacity:1}88%{left:100%;opacity:1}100%{left:100%;opacity:0}}
+/* wyskok: litery wyskakują z obrotem */
+.fx-wyskok.gra .z{animation-name:wyskok;animation-duration:.6s;animation-delay:calc(var(--i) * 28ms);animation-timing-function:cubic-bezier(.3,1.6,.5,1)}
+@keyframes wyskok{from{opacity:0;transform:scale(.2) rotate(-25deg)}to{opacity:1;transform:none}}
+/* tasma: wjazd z lewej z turkusową smugą */
+.fx-tasma.gra .z{animation-name:tasma;animation-duration:.55s;animation-delay:calc(var(--i) * 24ms)}
+@keyframes tasma{from{opacity:0;transform:translateX(-1.2em);text-shadow:-14px 0 16px var(--cyan)}60%{text-shadow:-4px 0 10px var(--cyan)}to{opacity:1;transform:none;text-shadow:none}}
+/* podkresl: tekst wypływa, potem rysuje się pomarańczowa linia */
+.fx-podkresl.gra{animation:wyplyw .6s ease-out both}
+.fx-podkresl .fxIn{background:linear-gradient(90deg,var(--orange),#FFB45E) no-repeat 0 100%/0 3px;padding-bottom:4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.fx-podkresl.gra .fxIn{animation:linia .8s .45s cubic-bezier(.6,0,.2,1) both}
+@keyframes wyplyw{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes linia{to{background-size:100% 3px}}
+/* glitch: zakłócenie sygnału */
+.fx-glitch.gra .z{animation-name:pojaw;animation-duration:.05s;animation-delay:calc(var(--r) * 420ms)}
+.fx-glitch.gra .fxIn{display:inline-block;animation:glitch 1s .1s steps(1) both}
+@keyframes pojaw{from{opacity:0}to{opacity:1}}
+@keyframes glitch{0%{text-shadow:-4px 0 var(--cyan),4px 0 var(--orange);transform:translateX(-3px) skewX(-8deg)}12%{transform:translateX(5px)}24%{text-shadow:3px 0 var(--cyan),-3px 0 var(--orange);transform:translateX(-2px) skewX(5deg);clip-path:inset(10% 0 40% 0)}36%{clip-path:none;transform:none;text-shadow:-2px 0 var(--cyan),2px 0 var(--orange)}52%{text-shadow:none}64%{text-shadow:2px 0 var(--cyan),-2px 0 var(--orange);transform:translateX(2px);clip-path:inset(55% 0 5% 0)}76%{clip-path:none;transform:none}100%{text-shadow:none;transform:none}}
+/* slowa: słowa wysuwają się spod linii */
+.fx-slowa .w{overflow:hidden;vertical-align:top;padding-bottom:.08em}
+.fx-slowa.gra .z{animation-name:wysun;animation-duration:.75s;animation-delay:calc(var(--i) * 90ms)}
+@keyframes wysun{from{opacity:1;transform:translateY(110%)}to{opacity:1;transform:none}}
+.fx-slowa:not(.gra) .z{opacity:1;transform:translateY(110%)}
+/* strumien: litery lądują w losowej kolejności jak pakiety danych */
+.fx-strumien.gra .z{animation-name:pakiet;animation-duration:.6s;animation-delay:calc(var(--r) * 750ms)}
+@keyframes pakiet{0%{opacity:0;color:var(--cyan);transform:translateY(-.35em);text-shadow:0 0 14px var(--cyan)}55%{opacity:1;color:#B5F3FB;text-shadow:0 0 8px var(--cyan)}100%{opacity:1;color:inherit;transform:none;text-shadow:none}}
+/* klapki: tablica odlotów */
+.fx-klapki.gra .z{animation-name:klapka;animation-duration:.6s;animation-delay:calc(var(--i) * 35ms);backface-visibility:hidden}
+@keyframes klapka{0%{opacity:0;transform:perspective(500px) rotateX(-100deg)}60%{opacity:1;transform:perspective(500px) rotateX(14deg)}100%{opacity:1;transform:none}}
+/* ostrosc: z rozstrzelonej mgły do ostrości */
+.fx-ostrosc.gra{animation:ostrosc 1.1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes ostrosc{from{opacity:0;filter:blur(14px);letter-spacing:.22em;transform:scale(1.04)}to{opacity:1;filter:none;letter-spacing:normal;transform:none}}
+/* blask: przejście światła turkus–pomarańcz */
+.fx-blask .fxIn{background:linear-gradient(90deg,var(--tx) 0 38%,var(--cyan) 46%,#FFB45E 54%,transparent 62%) no-repeat 100% 0/300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+.fx-blask.gra{opacity:1}
+.fx-blask.gra .fxIn{animation:blask 1.4s cubic-bezier(.5,0,.3,1) both}
+@keyframes blask{to{background-position:0 0}}
+/* pisanie: maszyna do pisania z kursorem */
+.fx-pisanie.gra .z{animation-name:pojaw;animation-duration:.01s;animation-delay:calc(var(--i) * 70ms + 200ms)}
+.fx-pisanie .kursor{display:inline-block;width:.08em;height:.9em;margin-left:.06em;vertical-align:-.05em;background:var(--cyan);animation:kursor .8s steps(1) infinite}
+/* obrys: kontur, potem wypełnienie */
+.fx-obrys.gra .z{animation-name:obrys;animation-duration:1s;animation-delay:calc(var(--i) * 60ms)}
+@keyframes obrys{0%{opacity:0;color:transparent;-webkit-text-stroke:1px var(--cyan);transform:translateY(6px)}35%{opacity:1;color:transparent;-webkit-text-stroke:1px var(--cyan);transform:none}100%{opacity:1;color:inherit;-webkit-text-stroke:0 transparent}}
+/* fala: litery podskakują falą */
+.fx-fala.gra .z{animation-name:fala2;animation-duration:.8s;animation-delay:calc(var(--i) * 32ms)}
+@keyframes fala2{0%{opacity:0;transform:translateY(.8em)}50%{opacity:1;transform:translateY(-.28em)}75%{transform:translateY(.07em)}100%{opacity:1;transform:none}}

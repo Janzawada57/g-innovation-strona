@@ -97,6 +97,61 @@
     }).observe(v);
   });
 
+  // animowane napisy: każdy nagłówek z data-fx dostaje własne wejście, gdy pojawi się na ekranie
+  if (!reduced) {
+    var CALE = { skan: 1, podkresl: 1, ostrosc: 1, blask: 1 }, SLOWA = { slowa: 1 };
+    var ZNAKI = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%&@$<>/';
+    $$('[data-fx]').forEach(function (el) {
+      var fx = el.getAttribute('data-fx'), txt = el.textContent;
+      if (el.tagName !== 'SPAN') el.setAttribute('aria-label', txt);
+      var box = document.createElement('span'); box.className = 'fxIn'; box.setAttribute('aria-hidden', 'true');
+      if (CALE[fx]) { box.textContent = txt; el.classList.add('fxCaly'); }
+      else {
+        var n = 0;
+        txt.split(' ').forEach(function (slowo, k) {
+          if (k) box.appendChild(document.createTextNode(' '));
+          var w = document.createElement('span'); w.className = 'w';
+          (SLOWA[fx] ? [slowo] : Array.from(slowo)).forEach(function (ch) {
+            var z = document.createElement('span'); z.className = 'z'; z.textContent = ch; z.setAttribute('data-c', ch);
+            z.style.setProperty('--i', SLOWA[fx] ? k : n++);
+            z.style.setProperty('--r', Math.random().toFixed(3));
+            w.appendChild(z);
+          });
+          box.appendChild(w);
+        });
+      }
+      el.textContent = ''; el.appendChild(box);
+      if (fx === 'pisanie') { var kur = document.createElement('span'); kur.className = 'kursor'; kur.setAttribute('aria-hidden', 'true'); el.appendChild(kur); }
+      el.classList.add('fx', 'fx-' + fx);
+    });
+    var szyfruj = function (el) {
+      var zs = $$('.z', el), t0 = performance.now();
+      zs.forEach(function (z) { z.style.width = z.getBoundingClientRect().width + 'px'; z.style.textAlign = 'center'; z.classList.add('x'); });
+      (function krok(t) {
+        var dt = t - t0, zostalo = 0;
+        zs.forEach(function (z, i) {
+          if (!z.classList.contains('x')) return;
+          if (dt > 300 + i * 45) { z.textContent = z.getAttribute('data-c'); z.classList.remove('x'); z.style.width = ''; z.style.textAlign = ''; }
+          else { zostalo++; if (Math.random() < 0.45) z.textContent = ZNAKI.charAt(Math.floor(Math.random() * ZNAKI.length)); }
+        });
+        if (zostalo) requestAnimationFrame(krok);
+      })(t0);
+    };
+    var odpal = function (el) {
+      setTimeout(function () {
+        el.classList.add('gra');
+        if (el.classList.contains('fx-szyfr')) szyfruj(el);
+      }, +(el.getAttribute('data-opoz') || 0));
+    };
+    var fxy = $$('.fx');
+    if ('IntersectionObserver' in window) {
+      var fxObs = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) { fxObs.unobserve(e.target); odpal(e.target); } });
+      }, { threshold: 0.35 });
+      fxy.forEach(function (el) { fxObs.observe(el); });
+    } else fxy.forEach(odpal);
+  }
+
   // demo procesu: kometa przelatuje przez kolejne etapy, zegar liczy czas procesu
   var box = $('#demoBox');
   if (box) {
