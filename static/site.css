@@ -165,6 +165,22 @@ section[id]{scroll-margin-top:84px}
 .ruled{list-style:none;margin:0;padding:0}
 .ruled li{padding:16px 0;border-top:1px solid var(--line);color:var(--tx2)}
 .ruled li strong{color:#fff;font-weight:650}
+.nisUslugi{margin-top:80px}
+.nisH{font-size:24px;font-stretch:110%;color:#fff;margin:0 0 24px}
+.uslGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.usl{padding:28px 28px 30px;border:1px solid var(--line);border-radius:12px;background:rgba(8,16,31,.55)}
+.uslDla{margin:0 0 10px;font-size:14px;font-weight:650;color:var(--orange)}
+.usl h4{margin:0 0 10px;font-size:20px;line-height:1.25;color:#fff}
+.usl p:last-child{margin:0;color:var(--tx2)}
+.raport{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:56px;margin-top:80px}
+.raportOpis p{color:var(--tx2)}
+.raportLista li:first-child{border-top:0;padding-top:0}
+.wzory{margin-top:80px;padding:36px;border:1px solid rgba(44,211,234,.25);border-radius:14px;background:linear-gradient(135deg,rgba(44,211,234,.07),rgba(8,16,31,0) 60%)}
+.wzoryLead{max-width:720px;color:var(--tx2);margin:-8px 0 24px}
+.wzoryLista{list-style:none;margin:0;padding:0;columns:2;column-gap:48px}
+.wzoryLista li{break-inside:avoid;padding:9px 0 9px 22px;position:relative;color:var(--tx)}
+.wzoryLista li::before{content:"";position:absolute;left:0;top:17px;width:9px;height:9px;border-radius:2px;background:var(--cyan);box-shadow:0 0 8px rgba(44,211,234,.6)}
+.partnerzy{margin-top:80px;max-width:760px}
 
 /* panele i formularze */
 .panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:28px;color:var(--tx)}
@@ -372,6 +388,11 @@ input[type=range]{accent-color:var(--cyan);padding:0;border:0;height:28px;backgr
   .timeline::before{display:none}
   .useGrid,.cats{grid-template-columns:repeat(2,minmax(0,1fr))}
   .twoCol{grid-template-columns:1fr;gap:32px}
+  .uslGrid,.raport{grid-template-columns:1fr}
+  .raport{gap:12px}
+  .wzory{padding:24px 20px}
+  .wzoryLista{columns:1}
+  .nisUslugi,.raport,.wzory,.partnerzy{margin-top:56px}
   .footIn{grid-template-columns:1fr 1fr}
 }
 @media (max-width:640px){
