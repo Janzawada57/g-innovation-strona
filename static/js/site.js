@@ -56,14 +56,36 @@
   odliczaj();
   setInterval(odliczaj, 3600000);
 
-  // film w nagłówku: zatrzymany przy ograniczonym ruchu i gdy nie jest widoczny
-  var film = $('.heroVid');
+  // nagłówek etapami: 1) animuje się grafika, zatrzymuje się, 2) animuje się logo, 3) wszystko zamiera
+  var film = $('.heroVid'), logo = $('.logoVid');
   if (film) {
-    if (reduced) { film.removeAttribute('autoplay'); film.pause(); }
-    else if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (e) {
-        if (e[0].isIntersecting) { var p = film.play(); if (p && p.catch) p.catch(function () {}); } else film.pause();
-      }).observe(film);
+    var etap = 0, naEkranie = true;
+    var zamroz = function () {
+      etap = 2; film.pause();
+      if (logo) {
+        logo.pause(); logo.poster = 'static/img/logo-anim-koniec.jpg'; logo.classList.add('jest');
+        try { if (logo.duration) logo.currentTime = logo.duration; } catch (e) {}
+      }
+    };
+    var graj = function (v) { var p = v.play(); if (p && p.catch) p.catch(zamroz); };
+    var biezacy = function () { return etap === 0 ? film : etap === 1 ? logo : null; };
+    if (reduced) zamroz();
+    else {
+      film.addEventListener('ended', function () {
+        if (!logo) { etap = 2; return; }
+        etap = 1; logo.classList.add('jest');
+        if (naEkranie) graj(logo);
+      });
+      if (logo) logo.addEventListener('ended', function () {
+        etap = 2; film.classList.add('zamr'); logo.classList.add('zamr');
+      });
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (e) {
+          naEkranie = e[0].isIntersecting; var v = biezacy();
+          if (!v) return;
+          if (naEkranie) graj(v); else v.pause();
+        }).observe($('.hero'));
+      } else graj(film);
     }
   }
 
