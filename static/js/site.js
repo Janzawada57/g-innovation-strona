@@ -56,26 +56,79 @@
   odliczaj();
   setInterval(odliczaj, 3600000);
 
-  // demo procesu
-  var demoBtn = $('#demoStart');
-  if (demoBtn) {
-    var kroki = $$('#demo .krok'), info = $('#demoInfo'), timers = [];
-    demoBtn.addEventListener('click', function () {
-      timers.forEach(clearTimeout); timers = [];
-      kroki.forEach(function (k) { k.classList.remove('akt'); });
-      demoBtn.disabled = true;
-      var odstep = reduced ? 0 : 900;
-      kroki.forEach(function (k, i) {
-        timers.push(setTimeout(function () {
+  // demo procesu: kometa przelatuje przez kolejne etapy, zegar liczy czas procesu
+  var box = $('#demoBox');
+  if (box) {
+    var btn = $('#demoStart'), kroki = $$('#demo .krok'), info = $('#demoInfo'), zeg = $('#demoClock'), tor = $('.tor', box), scena = $('.flowStage', box);
+    var czasy = kroki.map(function (k) { var p = $('.t', k).textContent.split(':'); return +p[0] * 60 + +p[1]; });
+    var KONIEC = czasy[czasy.length - 1], TRWA = 7000, raf = 0, pozycje = [0, 1], widac = false, petla = 0, pis = [];
+    var opisy = kroki.map(function (k) { return $('.d', k).textContent; });
+    function pisz(n) {
+      var el = $('.d', kroki[n]), txt = opisy[n], i = 0;
+      el.textContent = '';
+      pis[n] = setInterval(function () {
+        i += 2; el.textContent = txt.slice(0, i);
+        if (i >= txt.length) { clearInterval(pis[n]); kroki[n].classList.add('pisane'); }
+      }, 28);
+    }
+    var zegTxt = function (s) { s = Math.floor(s); return Math.floor(s / 60) + ':' + (s % 60 < 10 ? '0' : '') + (s % 60); };
+    var ease = function (x) { return x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2; };
+    function uloz() {
+      var b = scena.getBoundingClientRect();
+      var c = kroki.map(function (k) { var r = $('.node', k).getBoundingClientRect(); return { x: r.left + r.width / 2 - b.left, y: r.top + r.height / 2 - b.top }; });
+      var a = c[0], z = c[c.length - 1], poziomo = Math.abs(z.x - a.x) >= Math.abs(z.y - a.y);
+      tor.classList.toggle('h', poziomo); tor.classList.toggle('v', !poziomo);
+      tor.style.left = (poziomo ? a.x : a.x - 3) + 'px';
+      tor.style.top = (poziomo ? a.y - 3 : a.y) + 'px';
+      tor.style.width = (poziomo ? z.x - a.x : 6) + 'px';
+      tor.style.height = (poziomo ? 6 : z.y - a.y) + 'px';
+      var dl = poziomo ? z.x - a.x : z.y - a.y;
+      pozycje = c.map(function (p) { return dl ? (poziomo ? p.x - a.x : p.y - a.y) / dl : 0; });
+    }
+    function ustaw(s) {
+      var i = 0; while (i < czasy.length - 2 && s > czasy[i + 1]) i++;
+      var f = (s - czasy[i]) / (czasy[i + 1] - czasy[i]);
+      tor.style.setProperty('--p', pozycje[i] + (pozycje[i + 1] - pozycje[i]) * ease(Math.max(0, Math.min(1, f))));
+      zeg.textContent = zegTxt(s);
+      kroki.forEach(function (k, n) {
+        if (s >= czasy[n] && !k.classList.contains('akt')) {
           k.classList.add('akt');
-          info.textContent = 'Krok ' + (i + 1) + ' z ' + kroki.length + ': ' + $('strong', k).textContent + ' (' + $('.t', k).textContent + ')';
-          if (i === kroki.length - 1) {
-            demoBtn.disabled = false; demoBtn.textContent = 'Uruchom jeszcze raz';
-            info.textContent = 'Gotowe: oferta wysłana po ok. 30 sekundach. Czas zależy od systemów, z którymi łączy się proces.';
-          }
-        }, i * odstep));
+          if (!reduced) pisz(n);
+          info.textContent = 'Etap ' + (n + 1) + ' z ' + kroki.length + ': ' + $('strong', k).textContent + '.';
+        }
       });
-    });
+    }
+    function koniec() {
+      kroki[kroki.length - 1].classList.add('fin');
+      tor.classList.remove('lot');
+      info.textContent = 'Gotowe: oferta wysłana po ok. 30 sekundach. Czas zależy od systemów, z którymi łączy się proces.';
+      if (!reduced) petla = setTimeout(function () { if (widac) start(); else box.dataset.czeka = '1'; }, 3500);
+    }
+    function start() {
+      cancelAnimationFrame(raf); clearTimeout(petla); delete box.dataset.czeka; uloz();
+      pis.forEach(clearInterval);
+      kroki.forEach(function (k, n) { k.classList.remove('akt', 'fin', 'pisane'); $('.d', k).textContent = opisy[n]; });
+      tor.style.setProperty('--p', 0);
+      if (reduced) { ustaw(KONIEC); koniec(); return; }
+      tor.classList.add('lot');
+      var t0 = performance.now();
+      (function klatka(t) {
+        var s = Math.min(KONIEC, (t - t0) / TRWA * KONIEC);
+        ustaw(s);
+        if (s < KONIEC) raf = requestAnimationFrame(klatka); else koniec();
+      })(t0);
+    }
+    btn.addEventListener('click', start);
+    uloz();
+    window.addEventListener('resize', uloz);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(uloz);
+    if ('IntersectionObserver' in window) {
+      var obs = new IntersectionObserver(function (e) {
+        widac = e[0].isIntersecting;
+        if (widac && (!box.dataset.start || box.dataset.czeka)) { box.dataset.start = '1'; start(); }
+      }, { threshold: 0.45 });
+      obs.observe(box);
+    } else start();
   }
 
   // kalkulator

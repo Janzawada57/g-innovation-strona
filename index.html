@@ -174,17 +174,24 @@
 </div>
 </div>
 
-<div class="flowBox">
+<div class="flowBox kosmos" id="demoBox">
+<div class="gwiazdy" aria-hidden="true"><i></i><i></i></div>
 <div class="flowTop">
 <h3>Przykład: zapytanie ofertowe zamienia się w ofertę PDF</h3>
-<button type="button" class="btn btnOrange" id="demoStart">Pokaż przebieg</button>
+<div class="flowCtl">
+<p class="zegar" aria-hidden="true"><span id="demoClock">0:00</span><small>czas procesu</small></p>
+<button type="button" class="btn btnOrange" id="demoStart">Od początku</button>
 </div>
+</div>
+<div class="flowStage">
+<div class="tor h" aria-hidden="true"><i class="torFill"></i><i class="kometa"></i></div>
 <ol class="flow" id="demo">
-<li class="krok"><span class="t">0:00</span><strong>Mail od klienta</strong><span>AI wyciąga z wiadomości produkty i ilości.</span></li>
-<li class="krok"><span class="t">0:08</span><strong>Stany i ceny</strong><span>Proces sprawdza magazyn i cenniki dostawców.</span></li>
-<li class="krok"><span class="t">0:19</span><strong>Oferta PDF</strong><span>Wylicza marżę i składa ofertę z Twojego szablonu.</span></li>
-<li class="krok"><span class="t">0:30</span><strong>Wysłane i w CRM</strong><span>Oferta idzie do klienta, wyjątki trafiają do człowieka.</span></li>
+<li class="krok"><span class="node"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 8h24v16H4z"/><path d="M4 9l12 9 12-9"/></svg></span><span class="t">0:00</span><strong>Mail od klienta</strong><span class="d">AI wyciąga z wiadomości produkty i ilości.</span></li>
+<li class="krok"><span class="node"><svg viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="8" rx="10" ry="4"/><path d="M6 8v16c0 2.2 4.5 4 10 4s10-1.8 10-4V8M6 16c0 2.2 4.5 4 10 4s10-1.8 10-4"/></svg></span><span class="t">0:08</span><strong>Stany i ceny</strong><span class="d">Proces sprawdza magazyn i cenniki dostawców.</span></li>
+<li class="krok"><span class="node"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 3h11l5 5v21H8z"/><path d="M19 3v5h5M12 16h8M12 20h8M12 24h5"/></svg></span><span class="t">0:19</span><strong>Oferta PDF</strong><span class="d">Wylicza marżę i składa ofertę z Twojego szablonu.</span></li>
+<li class="krok"><span class="node"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M28 4L4 14l10 4 4 10z"/><path d="M14 18L28 4"/></svg></span><span class="t">0:30</span><strong>Wysłane i w CRM</strong><span class="d">Oferta idzie do klienta, wyjątki trafiają do człowieka.</span></li>
 </ol>
+</div>
 <p class="flowNote" id="demoInfo" aria-live="polite">Czas zależy od systemów, z którymi łączy się proces. To przykładowy przebieg.</p>
 </div>
 
