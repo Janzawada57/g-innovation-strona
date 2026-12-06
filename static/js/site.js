@@ -56,6 +56,17 @@
   odliczaj();
   setInterval(odliczaj, 3600000);
 
+  // film w nagłówku: zatrzymany przy ograniczonym ruchu i gdy nie jest widoczny
+  var film = $('.heroVid');
+  if (film) {
+    if (reduced) { film.removeAttribute('autoplay'); film.pause(); }
+    else if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (e) {
+        if (e[0].isIntersecting) { var p = film.play(); if (p && p.catch) p.catch(function () {}); } else film.pause();
+      }).observe(film);
+    }
+  }
+
   // demo procesu: kometa przelatuje przez kolejne etapy, zegar liczy czas procesu
   var box = $('#demoBox');
   if (box) {
