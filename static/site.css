@@ -113,7 +113,8 @@ a{color:var(--cyan)}
 .banner .secHead{position:relative;z-index:1;margin:0;max-width:540px}
 .bNis2::before{width:100%;background-image:url(img/baner-nis2.jpg);background-image:image-set(url(img/baner-nis2.webp) type("image/webp"),url(img/baner-nis2.jpg) type("image/jpeg"))}
 .bAuto::before{width:58%;background-image:url(img/baner-automatyzacje.jpg);background-image:image-set(url(img/baner-automatyzacje.webp) type("image/webp"),url(img/baner-automatyzacje.jpg) type("image/jpeg"));-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 38%);mask-image:linear-gradient(90deg,transparent 0,#000 38%)}
-.bWyk::before{width:44%;background-position:center;background-image:url(img/baner-wykonawcy.jpg);background-image:image-set(url(img/baner-wykonawcy.webp) type("image/webp"),url(img/baner-wykonawcy.jpg) type("image/jpeg"));-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 40%);mask-image:linear-gradient(90deg,transparent 0,#000 40%)}
+.bWyk::before{display:none}
+.banVid{position:absolute;top:0;right:0;bottom:0;width:46%;height:100%;object-fit:cover;object-position:center;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 38%);mask-image:linear-gradient(90deg,transparent 0,#000 38%)}
 .docBanner{height:260px;border-radius:16px;margin-bottom:40px;border:1px solid var(--line);background:url(img/tlo-start.jpg) right center/cover no-repeat;background-image:image-set(url(img/tlo-start.webp) type("image/webp"),url(img/tlo-start.jpg) type("image/jpeg"))}
 
 /* trzy usługi */
@@ -361,7 +362,8 @@ input[type=range]{accent-color:var(--cyan);padding:0;border:0;height:28px;backgr
   .logoVid{margin:0 0 8px -18px;width:calc(100% + 18px)}
   .banner{display:block;padding:0;min-height:0}
   .banner::before{position:relative;display:block;width:100%;height:240px;-webkit-mask-image:linear-gradient(180deg,#000 65%,transparent);mask-image:linear-gradient(180deg,#000 65%,transparent)}
-  .bWyk::before{background-position:center 30%}
+  .bWyk::before{display:none}
+  .banVid{position:relative;display:block;width:100%;height:260px;object-position:center 35%;-webkit-mask-image:linear-gradient(180deg,#000 65%,transparent);mask-image:linear-gradient(180deg,#000 65%,transparent)}
   .banner .secHead{padding:8px 26px 30px;max-width:none}
   .servIn{grid-template-columns:1fr}
   .serv,.serv:first-child{border-left:0;padding:32px 0;border-top:1px solid var(--line)}

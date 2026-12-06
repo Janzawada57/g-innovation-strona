@@ -89,6 +89,14 @@
     }
   }
 
+  // filmy w banerach: ciągła pętla, zatrzymana poza ekranem i przy ograniczonym ruchu
+  $$('.banVid').forEach(function (v) {
+    if (reduced) { v.removeAttribute('autoplay'); v.pause(); return; }
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (e) {
+      if (e[0].isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause();
+    }).observe(v);
+  });
+
   // demo procesu: kometa przelatuje przez kolejne etapy, zegar liczy czas procesu
   var box = $('#demoBox');
   if (box) {
