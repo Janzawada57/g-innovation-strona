@@ -383,3 +383,5 @@ input[type=range]{accent-color:var(--cyan);padding:0;border:0;height:28px;backgr
   .btnBig{width:100%}
   .proof{flex-direction:column;gap:8px}
 }
+.h1Trzy{font-size:clamp(28px,4.2vw,58px);font-stretch:108%}
+.h1Trzy span{display:block}
