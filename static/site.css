@@ -45,6 +45,10 @@ a{color:var(--cyan)}
 .topIn{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:78px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--tx)}
 .brandLogo{width:50px;height:50px;flex:none}
+/* animowany znak w nagłówku: film na czarnym tle, czerń znika przez screen (bez kanału alfa – działa też w Safari) */
+.brandAnim{position:relative}
+.brandVid{position:absolute;left:-4px;top:-4px;width:calc(100% + 8px);height:calc(100% + 8px);object-fit:contain;mix-blend-mode:screen;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.brandVid{mix-blend-mode:normal}}
 .brandName{display:flex;flex-direction:column;line-height:1}
 .brandName b{font-weight:780;font-stretch:112%;font-size:19px;letter-spacing:.01em;color:var(--cyan)}
 .brandName b span{color:#fff;margin-right:.28em}
