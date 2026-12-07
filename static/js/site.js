@@ -197,7 +197,7 @@
     function koniec() {
       kroki[kroki.length - 1].classList.add('fin');
       tor.classList.remove('lot');
-      info.textContent = 'Gotowe: oferta wysłana po ok. 30 sekundach. Czas zależy od systemów, z którymi łączy się proces.';
+      info.textContent = 'Efekt: gotowa oferta wysłana w ok. 30 sekund (czas zależy od szybkości API łączonych systemów).';
       if (!reduced) petla = setTimeout(function () { if (widac) start(); else box.dataset.czeka = '1'; }, 3500);
     }
     function start() {
